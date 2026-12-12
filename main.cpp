@@ -62,9 +62,16 @@ int main()
         cout << "=================================" << endl;
         cout << "1. Add Student\n2. View All Students\n3. Search Student\n4. Calculate Class Average\n5. Exit\n\nEnter your choice" << endl;
 
-       cin >> choice;
+        cin >> choice;
 
+        if (cin.fail())
+        {
 
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Invalid Option!" << endl;
+            continue;
+        }
 
         switch (choice)
         {
